@@ -39,7 +39,9 @@ public class LoggingAspect {
     }
 
     // 8. Combining two pointcuts: execution AND @annotation
-    @Before("execution(* com.springdemo.springlearning.Services.MyService.*(..)) && @annotation(java.lang.Deprecated)")
+    @Before(
+            "execution(* com.springdemo.springlearning.Services.MyService.*(..)) &&"
+                + " @annotation(java.lang.Deprecated)")
     public void beforeCombined() {
         System.out.println("Combined: execution and @annotation");
     }
